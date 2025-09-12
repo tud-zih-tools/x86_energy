@@ -524,30 +524,28 @@ static int process_node(const char* sysfs_path, x86_energy_architecture_node_t* 
 
 void x86_energy_print(x86_energy_architecture_node_t* node, int level)
 {
-    for (int i = 0; i < level; i++)
-        printf("  ");
     switch (node->granularity)
     {
     case X86_ENERGY_GRANULARITY_THREAD:
-        printf("CPU id: %" PRId32 " %s\n", node->id, node->name);
+        printf("%*sCPU: %" PRId32 " '%s'\n", 2*level, "", node->id, node->name);
         return;
     case X86_ENERGY_GRANULARITY_CORE:
-        printf("Core: %" PRId32 " %s\n", node->id, node->name);
+        printf("%*sCore: %" PRId32 " '%s'\n", 2*level, "", node->id, node->name);
         break;
     case X86_ENERGY_GRANULARITY_MODULE:
-        printf("Module: %" PRId32 " %s\n", node->id, node->name);
+        printf("%*sModule: %" PRId32 " '%s'\n", 2*level, "", node->id, node->name);
         break;
     case X86_ENERGY_GRANULARITY_DIE:
-        printf("Die: %" PRId32 " %s\n", node->id, node->name);
+        printf("%*sDie: %" PRId32 " '%s'\n", 2*level, "", node->id, node->name);
         break;
     case X86_ENERGY_GRANULARITY_SOCKET:
-        printf("Socket: %" PRId32 " %s\n", node->id, node->name);
+        printf("%*sSocket: %" PRId32 " '%s'\n", 2*level, "", node->id, node->name);
         break;
     case X86_ENERGY_GRANULARITY_SYSTEM:
-        printf("System: %" PRId32 " %s\n", node->id, node->name);
+        printf("%*sSystem: %" PRId32 " '%s'\n", 2*level, "", node->id, node->name);
         break;
     default:
-        printf("Unknown(%d): %" PRId32 " %s\n", node->granularity, node->id, node->name);
+        printf("%*sUnknown(%d): %" PRId32 " '%s'\n", 2*level, "", node->granularity, node->id, node->name);
         break;
     }
 

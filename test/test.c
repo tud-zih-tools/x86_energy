@@ -6,6 +6,7 @@
 int main()
 {
     x86_energy_architecture_node_t* hw_root = x86_energy_init_architecture_nodes();
+    x86_energy_print(hw_root, 0);
     x86_energy_mechanisms_t* a = x86_energy_get_avail_mechanism();
     if (a && a->name)
     {

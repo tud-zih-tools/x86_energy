@@ -46,14 +46,14 @@ static int get_event_id(char* suffix)
                        "/sys/bus/event_source/devices/power/events/energy-%s", suffix);
     if (ret < 0 || ret == 1024)
     {
-    	if(ret < 0) X86_ENERGY_SET_ERROR("output error while trying to assemble sysfs-path-string");
-    	else        X86_ENERGY_SET_ERROR("specified suffix was too long");
+        if(ret < 0) X86_ENERGY_SET_ERROR("output error while trying to assemble sysfs-path-string");
+        else        X86_ENERGY_SET_ERROR("specified suffix was too long");
         return -1;
     }
     FILE* fp = fopen(file_name_buffer, "r");
     if (fp == NULL)
     {
-    	X86_ENERGY_SET_ERROR("could not obtain file pointer to \"%s\"" , file_name_buffer);
+        X86_ENERGY_SET_ERROR("could not obtain file pointer to \"%s\"" , file_name_buffer);
         return -1;
     }
     char* buffer = NULL;
@@ -62,13 +62,13 @@ static int get_event_id(char* suffix)
     fclose(fp);
     if (read <= 0)
     {
-    	X86_ENERGY_SET_ERROR("could not read any bytes from \"%s\"", file_name_buffer);
+        X86_ENERGY_SET_ERROR("could not read any bytes from \"%s\"", file_name_buffer);
         return -1;
     }
     unsigned int result;
     if (sscanf(buffer, "event=0x%xi", &result) != 1)
     {
-    	X86_ENERGY_SET_ERROR("invalid content in file \"%s\", does not conform with mask event=0xFFFF", file_name_buffer);
+        X86_ENERGY_SET_ERROR("invalid content in file \"%s\", does not conform with mask event=0xFFFF", file_name_buffer);
         return 1;
     }
     return result;
@@ -81,14 +81,14 @@ static double get_event_unit(char* suffix)
                        "/sys/bus/event_source/devices/power/events/energy-%s.scale", suffix);
     if (ret < 0 || ret == 1024)
     {
-    	if(ret < 0) X86_ENERGY_SET_ERROR("output error while trying to assemble sysfs-path-string");
-    	else        X86_ENERGY_SET_ERROR("specified suffix was too long");
+        if(ret < 0) X86_ENERGY_SET_ERROR("output error while trying to assemble sysfs-path-string");
+        else        X86_ENERGY_SET_ERROR("specified suffix was too long");
         return -1;
     }
     FILE* fp = fopen(file_name_buffer, "r");
     if (fp == NULL)
     {
-    	X86_ENERGY_SET_ERROR("could not obtain file pointer to \"%s\"" , file_name_buffer);
+        X86_ENERGY_SET_ERROR("could not obtain file pointer to \"%s\"" , file_name_buffer);
         return -1;
     }
     double scale;
@@ -107,7 +107,7 @@ static int init(void)
     /* try to find event source and pkg event, which should be there always */
     if (get_event_id("pkg") < 0)
     {
-    	X86_ENERGY_APPEND_ERROR("event id \"pkg\" not accessible");
+        X86_ENERGY_APPEND_ERROR("event id \"pkg\" not accessible");
         return 1;
     }
 
@@ -115,7 +115,7 @@ static int init(void)
     FILE* fp = fopen("/sys/bus/event_source/devices/power/type", "r");
     if (fp == NULL)
     {
-    	X86_ENERGY_SET_ERROR("could not obtain file pointer to file \"/sys/bus/event_source/devices/power/type\"");
+        X86_ENERGY_SET_ERROR("could not obtain file pointer to file \"/sys/bus/event_source/devices/power/type\"");
         return 1;
     }
     if (fscanf(fp, "%d", &type) != 1)
@@ -155,13 +155,13 @@ static x86_energy_single_counter_t setup(enum x86_energy_counter counter_type, s
     int event_id = get_event_id(suffix);
     if (event_id < 0)
     {
-    	X86_ENERGY_SET_ERROR("could not obtain event_id for event suffix \"%s\"", suffix);
+        X86_ENERGY_SET_ERROR("could not obtain event_id for event suffix \"%s\"", suffix);
         return NULL;
     }
     double unit = get_event_unit(suffix);
     if (unit < 0.0)
     {
-    	X86_ENERGY_SET_ERROR("could not read unit for event suffix \"%s\"", suffix);
+        X86_ENERGY_SET_ERROR("could not read unit for event suffix \"%s\"", suffix);
         return NULL;
     }
 
@@ -172,14 +172,14 @@ static x86_energy_single_counter_t setup(enum x86_energy_counter counter_type, s
     int fd = syscall(__NR_perf_event_open, &attr, -1, cpu, -1, 0);
     if (fd <= 0)
     {
-    	X86_ENERGY_SET_ERROR("could not perform syscall to perf_event_open (pid=-1, cpu=%d)", cpu);
+        X86_ENERGY_SET_ERROR("could not perform syscall to perf_event_open (pid=-1, cpu=%d)", cpu);
         return NULL;
     }
 
     struct reader_def* def = malloc(sizeof(struct reader_def));
     if (def == NULL)
     {
-    	X86_ENERGY_SET_ERROR("could not allocate %d bytes of memory", sizeof(struct reader_def));
+        X86_ENERGY_SET_ERROR("could not allocate %d bytes of memory", sizeof(struct reader_def));
         return NULL;
     }
     uint64_t reading;
@@ -201,7 +201,7 @@ static double do_read(x86_energy_single_counter_t counter)
     struct reader_def* def = (struct reader_def*)counter;
     if (read(def->fd, &reading, 8) != 8)
     {
-    	X86_ENERGY_SET_ERROR("could not read 8 bytes");
+        X86_ENERGY_SET_ERROR("could not read 8 bytes");
         return -1.0;
     }
     return reading * def->unit;

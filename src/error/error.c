@@ -30,7 +30,7 @@ void x86_energy_set_error_string(const char * error_file, const char * error_fun
     if(! x86_energy_handle_problematic_error_string(snprintf(error_string, ERROR_LEN, "Error in function %s at %s:%d: ", error_func, error_file, error_line)))
     {
         va_start(valist, fmt);
-    	x86_energy_handle_problematic_error_string(vsnprintf(&error_string[strlen(error_string)], ERROR_LEN - strlen(error_string), fmt, valist));
+        x86_energy_handle_problematic_error_string(vsnprintf(&error_string[strlen(error_string)], ERROR_LEN - strlen(error_string), fmt, valist));
         va_end(valist);
         int old_len = strlen(error_string);
         if(old_len + 2 < ERROR_LEN)
@@ -47,7 +47,7 @@ void x86_energy_append_error_string(const char * error_file, const char * error_
     if(! x86_energy_handle_problematic_error_string(snprintf(&error_string[strlen(error_string)], ERROR_LEN - strlen(error_string), "Error in function %s at %s:%d: ", error_func, error_file, error_line)))
     {
         va_start(valist, fmt);
-    	x86_energy_handle_problematic_error_string(vsnprintf(&error_string[strlen(error_string)], ERROR_LEN - strlen(error_string), fmt, valist));
+        x86_energy_handle_problematic_error_string(vsnprintf(&error_string[strlen(error_string)], ERROR_LEN - strlen(error_string), fmt, valist));
         va_end(valist);
         int old_len = strlen(error_string);
         if(old_len + 2 < ERROR_LEN)

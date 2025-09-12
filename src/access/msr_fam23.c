@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <inttypes.h>
 
 #include "../include/access.h"
 #include "../include/architecture.h"
@@ -153,7 +154,7 @@ static double get_default_unit(long unsigned cpu)
             fds[cpu] = open(buffer, O_RDONLY);
             if (fds[cpu] < 0)
             {
-                X86_ENERGY_SET_ERROR("Could not obtain a file descriptor for cpu %lu/msr_safe",
+                X86_ENERGY_SET_ERROR("Could not obtain a file descriptor for cpu/%lu/msr{,_safe}",
                                      cpu);
                 return -1.0;
             }
@@ -247,7 +248,7 @@ static x86_energy_single_counter_t setup(enum x86_energy_counter counter_type, s
             fds[cpu] = open(buffer, O_RDONLY);
             if (fds[cpu] < 0)
             {
-                X86_ENERGY_SET_ERROR("could not obtain a file descriptor for cpu %lu/msr_safe",
+                X86_ENERGY_SET_ERROR("could not obtain a file descriptor for cpu/%lu/msr{,_safe}",
                                      cpu);
                 return NULL;
             }
@@ -263,7 +264,7 @@ static x86_energy_single_counter_t setup(enum x86_energy_counter counter_type, s
         close(fds[cpu]);
         fds[cpu] = 0;
         X86_ENERGY_SET_ERROR(
-            "could not read 8 bytes at offset %llu from file descriptor pointing to CPU number %d",
+            "could not read 8 bytes at offset %#" PRIx64 " from file descriptor pointing to CPU number %d",
             reg, cpu);
         return NULL;
     }

@@ -90,16 +90,16 @@ x86_energy_mechanisms_t* x86_energy_get_avail_mechanism(void)
 
 
     int cpu_base_family = 0,
-    	cpu_ext_family  = 0,
-		cpu_base_model  = 0,
-		cpu_ext_model   = 0,
-		cpu_family      = 0,
-		cpu_model       = 0;
+        cpu_ext_family  = 0,
+        cpu_base_model  = 0,
+        cpu_ext_model   = 0,
+        cpu_family      = 0,
+        cpu_model       = 0;
 
     if(strcmp(buffer, "GenuineIntel") == 0 || strcmp(buffer, "AuthenticAMD") == 0)
     {
-    	eax = 1;
-    	cpuid(&eax, &ebx, &ecx, &edx);
+        eax = 1;
+        cpuid(&eax, &ebx, &ecx, &edx);
 
         cpu_base_family = FAMILY(eax);
         cpu_ext_family  = EXT_FAMILY(eax);
@@ -151,7 +151,7 @@ x86_energy_mechanisms_t* x86_energy_get_avail_mechanism(void)
     {
         if (cpu_family != 6)
         {
-        	X86_ENERGY_SET_ERROR("Not a supported Intel processor family (family 0x%x, model 0x%x)", cpu_family, cpu_model);
+            X86_ENERGY_SET_ERROR("Not a supported Intel processor family (family 0x%x, model 0x%x)", cpu_family, cpu_model);
             return 0;
         }
         switch (cpu_model)
@@ -272,7 +272,7 @@ x86_energy_mechanisms_t* x86_energy_get_avail_mechanism(void)
             break;
         /* none of the above */
         default:
-        	X86_ENERGY_SET_ERROR("Not a recognized Intel processor (family 0x%x, model 0x%x)", cpu_family, cpu_model);
+            X86_ENERGY_SET_ERROR("Not a recognized Intel processor (family 0x%x, model 0x%x)", cpu_family, cpu_model);
             break;
         }
     }
@@ -295,7 +295,7 @@ x86_energy_mechanisms_t* x86_energy_get_avail_mechanism(void)
             supported[X86_ENERGY_COUNTER_CORES] = true;
         } else
         {
-        	X86_ENERGY_SET_ERROR("Not a recognized AMD processor (family 0x%x, model 0x%x)", cpu_family, cpu_model);
+            X86_ENERGY_SET_ERROR("Not a recognized AMD processor (family 0x%x, model 0x%x)", cpu_family, cpu_model);
         }
     }
 
@@ -478,19 +478,19 @@ x86_energy_mechanisms_t* x86_energy_get_avail_mechanism(void)
             free( t );
             return NULL;
         }
-	int current_entry=0;
+        int current_entry=0;
 
         if ( is_selected_source ( msr_fam23_source ) )
         {
             t->avail_sources[current_entry++] = msr_fam23_source;
         }
 
-	if ( is_selected_source ( sysfs_source ) )
+        if ( is_selected_source ( sysfs_source ) )
         {
             t->avail_sources[current_entry++] = sysfs_source;
         }
 
-	if ( is_selected_source ( perf_source ) )
+        if ( is_selected_source ( perf_source ) )
         {
             t->avail_sources[current_entry++] = perf_source;
         }
@@ -537,7 +537,7 @@ long get_test_cpu(enum x86_energy_granularity given_granularity, unsigned long i
 
     if (sub_node == NULL)
     {
-    	X86_ENERGY_APPEND_ERROR("search for node with granularity value %d returned NULL", given_granularity);
+        X86_ENERGY_APPEND_ERROR("search for node with granularity value %d returned NULL", given_granularity);
         return -1;
     }
 
